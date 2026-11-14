@@ -1,0 +1,11 @@
+<section class="products-section" id="products">
+  <div class="section-header">
+    <h2 class="section-title"></h2>
+  </div>
+
+  <div class="products-grid">
+    @for (product of products(); track product.id) {
+      <app-product-card [product]="product"></app-product-card>
+    }
+  </div>
+</section>

@@ -1,0 +1,39 @@
+<div class="app-container">
+  <!-- Top Navigation Bar -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">SHOP.CO</div>
+      
+      <nav class="nav-links">
+        @for (link of navLinks; track link.label) {
+          <a [href]="link.href" class="nav-link">
+            <span>{{ link.label }}</span>
+            @if (link.label === 'Shop') {
+              <svg class="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            }
+          </a>
+        }
+      </nav>
+
+  
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Cart Component Section -->
+    <app-cart id="cart"></app-cart>
+
+    <!-- Product List Component Section -->
+    <app-product-list id="products"></app-product-list>
+  </main>
+
+  <!-- Interactive Feedback Toast -->
+  @if (toastMessage()) {
+    <div class="toast-popup">
+      {{ toastMessage() }}
+    </div>
+  }
+</div>

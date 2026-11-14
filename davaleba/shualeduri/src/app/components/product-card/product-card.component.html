@@ -1,0 +1,72 @@
+<div class="product-card" (click)="onAddToCart()">
+  <div class="product-image-container">
+    <!-- Badges in top corners -->
+    <div class="card-badges">
+      @if (product.is_new) {
+        <span class="badge new-badge" title="New Arrival">NEW</span>
+      }
+      @if (product.is_discounted && product.discount_percentage) {
+        <span class="badge discount-badge" title="Discount">{{ product.discount_percentage }}</span>
+      }
+    </div>
+
+    <img [src]="product.image" [alt]="product.name" class="product-img" />
+
+    <button class="quick-add-btn" (click)="onAddToCart($event)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      Add to Cart
+    </button>
+  </div>
+
+  <div class="product-info-block">
+    <div class="title-row">
+      <h4 class="product-title">{{ product.name }}</h4>
+      @if (product.is_new) {
+        <span class="tag-inline-new">ახალი</span>
+      }
+    </div>
+
+    <div class="rating-row">
+      <div class="stars-cluster">
+        <!-- Full Stars -->
+        @for (star of getFullStars(product.rating); track $index) {
+          <svg class="star-icon" viewBox="0 0 24 24">
+            <path fill="#FFC633" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+          </svg>
+        }
+        <!-- Half Star -->
+        @if (hasHalfStar(product.rating)) {
+          <svg class="star-icon" viewBox="0 0 24 24">
+            <defs>
+              <linearGradient [id]="'halfGrad-' + product.id">
+                <stop offset="50%" stop-color="#FFC633"/>
+                <stop offset="50%" stop-color="#E0E0E0"/>
+              </linearGradient>
+            </defs>
+            <path [attr.fill]="'url(#halfGrad-' + product.id + ')'" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+          </svg>
+        }
+        <!-- Empty Stars -->
+        @for (star of getEmptyStars(product.rating); track $index) {
+          <svg class="star-icon" viewBox="0 0 24 24">
+            <path fill="#E0E0E0" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+          </svg>
+        }
+      </div>
+      <span class="rating-number">{{ product.rating }}/5</span>
+    </div>
+
+    <div class="price-row">
+      <span class="active-price">${{ product.price }}</span>
+      @if (product.original_price) {
+        <span class="strike-price">${{ product.original_price }}</span>
+      }
+      @if (product.discount_percentage) {
+        <span class="discount-tag">{{ product.discount_percentage }}</span>
+      }
+    </div>
+  </div>
+</div>
