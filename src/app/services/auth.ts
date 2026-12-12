@@ -17,6 +17,11 @@ export class AuthService {
     return value ? JSON.parse(value) : null;
   }
 
+  hasAccount(email: string): boolean {
+    const normalizedEmail = email.trim().toLowerCase();
+    return this.readUsers().some((user) => user.email === normalizedEmail);
+  }
+
   register(name: string, email: string, password: string): { ok: boolean; message: string } {
     const normalizedEmail = email.trim().toLowerCase();
     const users = this.readUsers();

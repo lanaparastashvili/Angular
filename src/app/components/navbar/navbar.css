@@ -1,29 +1,28 @@
-:host { display: block; }
-.navbar { height: 83px; border-bottom: 1px solid #d2d2d7; background: white; position: relative; z-index: 30; }
-.nav-inner { height: 100%; max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; align-items: stretch; }
-.brand { display: flex; flex-direction: column; justify-content: center; padding: 0 80px; border-right: 1px solid #d2d2d7; text-decoration: none; font-size: 16px; line-height: 1.1; }
-.brand strong { font-size: 12px; letter-spacing: .5px; }
-.nav-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; margin-left: auto; width: 720px; }
-.nav-links a, .nav-user { border: 0; border-left: 1px solid #d2d2d7; background: white; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; }
-.nav-links a.active { background: #f5f5f7; }
-.cart-link span { margin-left: 6px; min-width: 20px; height: 20px; border-radius: 50%; background: #121212; color: white; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
-.menu-button { display: none; }
-.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-@media (max-width: 768px) {
-  .navbar { height: 56px; }
-  .nav-inner { grid-template-columns: 180px 1fr; }
-  .brand { padding: 0 24px; font-size: 13px; }
-  .brand strong { font-size: 10px; }
-  .menu-button { display: flex; margin-left: auto; width:56px; height:56px; border:0; border-left:1px solid #d2d2d7; background:white; align-items:center; justify-content:center; flex-direction:column; gap:5px; }
-  .menu-button > span:first-child, .menu-button > span:nth-child(2) { width:18px; height:1px; background:#121212; }
-  .nav-links { display:none; position:absolute; top:56px; left:0; right:0; width:100%; height:auto; background:white; grid-template-columns:1fr; border-top:1px solid #d2d2d7; }
-  .nav-links.open { display:grid; }
-  .nav-links a, .nav-user { height:56px; border-left:0; border-bottom:1px solid #d2d2d7; }
+:host { display:block; position:relative; z-index:30; }
+.navbar { height:83px; background:#fff; }
+.nav-inner { width:100%; height:100%; display:flex; align-items:stretch; border:1px solid #121212; }
+.nav-left,.nav-right { display:flex; align-items:stretch; }
+.nav-left a,.nav-right a,.logout-link { width:180px; display:flex; justify-content:center; align-items:center; border-right:1px solid #121212; text-decoration:none; font-size:16px; letter-spacing:.4px; background:white; color:#121212; }
+.nav-right { border-left:1px solid #121212; }
+.nav-right a,.logout-link { border-right:1px solid #121212; border-left:0; }
+.logout-link { cursor:pointer; }
+.nav-spacer { flex:1; }
+.cart-link span,.mobile-cart span { margin-left:6px; min-width:20px; height:20px; border-radius:50%; background:#121212; color:white; display:inline-flex; align-items:center; justify-content:center; font-size:11px; }
+.mobile-menu,.mobile-brand,.mobile-cart,.mobile-nav { display:none; }
+@media(max-width:768px) {
+  .navbar { height:56px; }
+  .nav-inner { align-items:center; border-width:0 0 1px; }
+  .nav-left,.nav-spacer,.nav-right { display:none; }
+  .mobile-menu { display:flex; width:56px; height:56px; flex-direction:column; justify-content:center; align-items:center; gap:5px; background:#fff; border:0; border-right:1px solid #121212; cursor:pointer; }
+  .mobile-menu span { width:18px; height:1px; background:#121212; }
+  .mobile-brand { display:block; margin:auto; font-size:12px; letter-spacing:.5px; text-decoration:none; }
+  .mobile-cart { display:flex; align-items:center; justify-content:center; min-width:80px; height:56px; padding:0 12px; border-left:1px solid #121212; text-decoration:none; font-size:14px; }
+  .mobile-nav { position:absolute; top:56px; left:0; right:0; display:flex; flex-direction:column; background:#fff; border-bottom:1px solid #121212; z-index:50; }
+  .mobile-nav a,.mobile-nav button { display:flex; height:56px; justify-content:center; align-items:center; background:#fff; border:0; border-bottom:1px solid #d2d2d7; color:#121212; text-decoration:none; cursor:pointer; }
 }
-@media (max-width: 375px) {
-  .navbar { height:48px; }
-  .nav-inner { grid-template-columns: 160px 1fr; }
-  .brand { padding:0 16px; }
-  .menu-button { width:48px; height:48px; }
-  .nav-links { top:48px; }
+@media(max-width:375px) {
+  .navbar,.mobile-menu,.mobile-cart { height:48px; }
+  .mobile-menu { width:48px; }
+  .mobile-cart { min-width:64px; }
+  .mobile-nav { top:48px; }
 }

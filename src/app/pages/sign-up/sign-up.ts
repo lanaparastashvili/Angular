@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth';
+import { AuthShellComponent } from '../../components/auth-shell/auth-shell';
 
 function passwordMatch(control: AbstractControl): ValidationErrors | null {
   const password = control.get('password')?.value;
@@ -11,7 +12,7 @@ function passwordMatch(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-sign-up',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, AuthShellComponent],
   templateUrl: './sign-up.html',
   styleUrl: '../sign-in/sign-in.css',
 })

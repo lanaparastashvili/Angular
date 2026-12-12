@@ -1,39 +1,145 @@
-<section class="hero-grid">
-  <div class="hero-copy">
-    <p class="eyebrow">Kyiv LuxeBouquets</p>
-    <h1>Fresh Flowers</h1>
-    <p>Thoughtful bouquets, carefully composed and delivered to make every moment memorable.</p>
+<section class="home-hero">
+  <div class="brand-intro">
+    <div class="intro-copy">
+      <h1>Kyiv LuxeBouquets<sup>®</sup></h1>
+      <p>Discover Uniquely Crafted Bouquets and Gifts for Any Occasion: Spread Joy with Our <em>Online Flower Delivery Service</em></p>
+    </div>
+    <div class="intro-lower">
+      <div class="intro-image"><img src="/images/hero.png" alt="Florist arranging fresh flowers"></div>
+      <p>Experience the joy of giving with our modern floral studio. Order online and send fresh flowers, plants and gifts today.</p>
+    </div>
   </div>
-  <img class="hero-image" src="/images/hero.png" alt="Fresh flowers arranged on a table">
-</section>
-
-<section class="category-layout">
-  @for (item of categories; track item.category) {
-    <a class="category-card" [routerLink]="['/shop/category', item.category]">
-      <div class="category-name">{{ item.name }}</div>
-      <img [src]="item.image" [alt]="item.name">
-    </a>
-  }
-</section>
-
-<section class="about-grid">
-  <div class="about-copy">
-    <p class="eyebrow">Our service</p>
-    <h2>Beautiful flowers for every occasion</h2>
-  </div>
-  <img src="/images/image.png" alt="Flower arrangement service">
-</section>
-
-<section class="featured">
-  <h2>Fresh Flowers</h2>
-  <div class="product-grid">
-    @for (product of featured; track product.id) {
-      <article class="product-card">
-        <img [src]="product.image" [alt]="product.name">
-        <h3>{{ product.name }}</h3>
-        <p>price {{ product.price }}</p>
-        <button type="button" (click)="addToCart(product)">Add to Cart</button>
-      </article>
+  <div class="category-columns">
+    @for (column of categoryColumns; track $index) {
+      <div class="category-column">
+        @for (tile of column; track tile.label) {
+          @if (tile.type === 'category') {
+            <a class="category-tile category-label" [routerLink]="['/shop/category', tile.category]">
+              <span>{{ tile.label }}</span>
+              <span class="shop-now">Shop now <img src="/images/arrow-right.svg" alt=""></span>
+            </a>
+          } @else {
+            <a class="category-tile category-image" [routerLink]="['/shop/category', tile.category]" [attr.aria-label]="'Shop ' + tile.category">
+              <img [src]="tile.image" [alt]="tile.label">
+            </a>
+          }
+        }
+      </div>
     }
   </div>
+</section>
+
+<section class="split-section about-section" id="about">
+  <div class="section-title"><h2>About us</h2></div>
+  <div class="section-copy">
+    <p class="eyebrow">Our story</p>
+    <h3>Kyiv LuxeBouquets</h3>
+    <p>We are a modern local floral studio, which specializes in the design and delivery of unique bouquets. We have the best florists who carefully select each look, our studio cooperates directly with farms for growing different flowers, so we always have fresh flowers, which are collected by our florists in exquisite bouquets. We have a collection of fresh bouquets, collections of dried bouquets, house plants, as well as fragrant candles from luxury brands to create the perfect atmosphere. Make someone's day amazing by sending flowers, plants and gifts the same or next day. Ordering flowers online has never been easier.</p>
+    <a class="outline-button" routerLink="/shop/category/all">Learn more</a>
+  </div>
+</section>
+
+<section class="split-section benefits-section" id="benefits">
+  <div class="section-title"><h2>Why choose us ?</h2></div>
+  <div class="benefit-list">
+    <article class="benefit">
+      <h3>Stylish bouquets by florists</h3>
+      <p>At our floral studio, our professional florists craft the most elegant and stylish bouquets using only the freshest and highest quality materials available. We stay up-to-date with the latest floral design trends and offer unique arrangements that are sure to impress. Let us brighten up your day with our stunning bouquets and same-day delivery service.</p>
+    </article>
+    <article class="benefit">
+      <h3>On-time delivery</h3>
+      <p>Never miss a moment with our on-time flower delivery service. Our couriers will deliver your bouquet personally, without boxes, to ensure it arrives in perfect condition. Trust us to deliver your thoughtful gift reliably.</p>
+    </article>
+    <article class="benefit">
+      <h3>Safe payment</h3>
+      <p>You can feel secure when placing an order with us, as we use industry-standard security measures to protect your payment information. Your transaction will be safe and hassle-free, so you can shop with confidence.</p>
+    </article>
+    <article class="benefit">
+      <h3>Subscription by your needs</h3>
+      <p>With our subscription service tailored to your specific needs, you can enjoy the convenience of having beautiful bouquets delivered straight to your door at regular intervals. Our flexible service is perfect for busy individuals or those who want to ensure they always have fresh flowers on hand. You'll save time and money with this hassle-free solution to your floral needs.</p>
+    </article>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-details">
+    <div class="callback">
+      <h2>To Contact Us</h2>
+      <p>We will call you back</p>
+      <form [formGroup]="callbackForm" (ngSubmit)="sendCallbackRequest()" novalidate>
+        <input type="tel" formControlName="phone" placeholder="+380 XX XXX XX XX" aria-label="Your phone number">
+        <button type="submit">Book a call</button>
+      </form>
+      @if (callbackForm.controls.phone.touched && callbackForm.controls.phone.invalid) {
+        <small class="validation">Enter a valid phone number.</small>
+      }
+      @if (callbackMessage) { <small class="confirmation" role="status">{{ callbackMessage }}</small> }
+    </div>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <h3>Phone</h3>
+        <p><a href="tel:+380980099777"><img src="/images/phone.svg" alt="">+380980099777</a></p>
+        <p><a href="tel:+380980099111"><img src="/images/phone.svg" alt="">+380980099111</a></p>
+      </div>
+      <div class="contact-card">
+        <h3>Address</h3>
+        <p class="opening-hours">OPENING HOURS: 8 TO 11 P.M.</p>
+        <a href="https://maps.google.com/?q=15%2F4+Khreshchatyk+Street,+Kyiv" class="address-link"><img src="/images/pin.svg" alt="">15/4 Khreshchatyk Street, Kyiv</a>
+      </div>
+    </div>
+  </div>
+  <div class="follow-panel">
+    <img class="store-image" src="/images/right-column.png" alt="Kyiv LuxeBouquets flower shop">
+    <div class="follow-bar">
+      <h3>Follow us</h3>
+      <div class="socials">
+        <a href="https://instagram.com" aria-label="Instagram"><img src="/images/instagram.svg" alt=""></a>
+        <a href="https://pinterest.com" aria-label="Pinterest"><img src="/images/pinterest.svg" alt=""></a>
+        <a href="https://facebook.com" aria-label="Facebook"><img src="/images/facebook.svg" alt=""></a>
+        <a href="https://twitter.com" aria-label="Twitter"><img src="/images/twitter.svg" alt=""></a>
+        <a href="https://t.me" aria-label="Telegram"><img src="/images/telegram.svg" alt=""></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="service-heading"><h2>Our Service</h2></section>
+
+<section class="service-section">
+  <img src="/images/image.png" alt="Florist with a bouquet">
+  <div class="service-copy">
+    <p class="eyebrow">Service</p>
+    <h2>Flower Subcriptions</h2>
+    <p>Experience the convenience and savings of regular flower deliveries with our flexible subscription service - up to 30% more profitable than one-time purchases.</p>
+    <a class="outline-button" routerLink="/shop/category/fresh">Subscribe Now</a>
+  </div>
+</section>
+
+<section class="wedding-section">
+  <img src="/images/service.png" alt="Floral wedding and event decor">
+  <div class="wedding-content">
+    <p class="eyebrow">Service</p>
+    <h2>Wedding &amp; Event Decor</h2>
+    <p>Let our team of expert florists and designers create stunning, on-trend floral décor for your special day. Trust us to bring your vision to life.</p>
+    <a class="outline-button light-button" href="#contact">Book a consultation</a>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <p class="eyebrow">Reviews</p>
+  <h2>Our Clients say</h2>
+  <div class="review-slider">
+    <button type="button" class="review-arrow" (click)="moveReview(-1)" aria-label="Previous review">
+      <img src="/images/arrow-left.svg" alt="">
+    </button>
+    <blockquote>
+      <p>“{{ reviews[reviewIndex].quote }}”</p>
+      <cite>– {{ reviews[reviewIndex].author }}</cite>
+    </blockquote>
+    <button type="button" class="review-arrow" (click)="moveReview(1)" aria-label="Next review">
+      <img src="/images/arrow-right.svg" alt="">
+    </button>
+  </div>
+  <span class="review-indicator" aria-hidden="true"></span>
+  <a class="outline-button" href="#contact">Read reviews</a>
 </section>

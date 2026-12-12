@@ -1,17 +1,25 @@
-<section class="category-hero">
-  <div class="hero-image">
-    <img src="/images/category-1.png" alt="Fresh Flowers">
+<section class="category-page">
+  <div class="category-hero">
+    <img src="/images/category-1.png" alt="Fresh flowers arranged by a florist">
+    <h1>{{ categoryTitle }}</h1>
   </div>
-  <h1>{{ category() === 'all' ? 'Fresh Flowers' : (category() | titlecase) }}</h1>
+  <div class="product-columns">
+    @for (column of productColumns; track $index) {
+      <div class="product-column">
+        @for (product of column; track product.id) {
+          <article class="product-card">
+            <img class="product-image" [src]="product.image" [alt]="product.name">
+            <div class="product-description">
+              <h2>{{ product.name }}</h2>
+              <p>price {{ product.price }}$</p>
+            </div>
+            <button type="button" class="product-add" (click)="add(product)">
+              {{ addedProduct.startsWith(product.name) ? 'Added' : 'Add to cart' }}
+            </button>
+          </article>
+        }
+      </div>
+    }
+  </div>
 </section>
-
-<section class="category-products">
-  @for (product of filteredProducts(); track product.id) {
-    <article class="product-card">
-      <img [src]="product.image" [alt]="product.name">
-      <h2>{{ product.name }}</h2>
-      <p>price {{ product.price }}</p>
-      <button type="button" (click)="add(product)">Add to Cart</button>
-    </article>
-  }
-</section>
+<span class="sr-only" aria-live="polite">{{ addedProduct }}</span>

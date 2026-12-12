@@ -1,20 +1,32 @@
-<section class="auth-layout">
-  <aside class="auth-art" aria-hidden="true"><img src="/images/category-2.png" alt=""></aside>
-  <div class="auth-panel">
-    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-      <p class="eyebrow">Join our members</p>
+<app-auth-shell>
+  <div class="auth-dialog-content signup-mode">
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <h1>Sign up</h1>
+      <p class="auth-intro">Become a member and enjoy personalized gift recommendations, fast checkout, and more.</p>
       @if (error) { <p class="form-error" role="alert">{{ error }}</p> }
-      <label>Name<input type="text" formControlName="name" placeholder="Your name" autocomplete="name"></label>
-      @if (form.controls.name.touched && form.controls.name.invalid) { <p class="field-error">Enter your name.</p> }
-      <label>Email<input type="email" formControlName="email" placeholder="you@example.com" autocomplete="email"></label>
-      @if (form.controls.email.touched && form.controls.email.invalid) { <p class="field-error">Enter a valid email.</p> }
-      <label>Password<input type="password" formControlName="password" placeholder="Minimum 6 characters" autocomplete="new-password"></label>
-      @if (form.controls.password.touched && form.controls.password.invalid) { <p class="field-error">Password must be at least 6 characters.</p> }
-      <label>Confirm password<input type="password" formControlName="confirmPassword" placeholder="Repeat password" autocomplete="new-password"></label>
-      @if (form.hasError('passwordMismatch') && form.controls.confirmPassword.touched) { <p class="field-error">Passwords do not match.</p> }
-      <button class="primary" type="submit">Create account</button>
+      <div class="auth-fields">
+        <label>Name
+          <input type="text" formControlName="name" placeholder="Your name" autocomplete="name">
+        </label>
+        @if (form.controls.name.touched && form.controls.name.invalid) { <p class="field-error">Enter your name.</p> }
+        <label>Email
+          <input type="email" formControlName="email" placeholder="you@example.com" autocomplete="email">
+        </label>
+        @if (form.controls.email.touched && form.controls.email.invalid) { <p class="field-error">Enter a valid email address.</p> }
+        <label>Password
+          <input type="password" formControlName="password" placeholder="Minimum 6 characters" autocomplete="new-password">
+        </label>
+        @if (form.controls.password.touched && form.controls.password.invalid) { <p class="field-error">Use at least 6 characters.</p> }
+        <label>Confirm password
+          <input type="password" formControlName="confirmPassword" placeholder="Repeat password" autocomplete="new-password">
+        </label>
+        @if (form.hasError('passwordMismatch') && form.controls.confirmPassword.touched) { <p class="field-error">Passwords do not match.</p> }
+      </div>
+      <button class="auth-primary" type="submit">Join us</button>
       <p class="switch-auth">Already a member? <a routerLink="/sign-in">Sign in</a></p>
     </form>
+    <div class="legal-links">
+      <a href="#privacy">Privacy Policy</a><span></span><a href="#terms">Terms and Conditions</a>
+    </div>
   </div>
-</section>
+</app-auth-shell>

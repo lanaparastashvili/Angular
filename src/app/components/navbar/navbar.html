@@ -1,17 +1,34 @@
 <header class="navbar">
   <nav class="nav-inner" aria-label="Primary navigation">
-    <a class="brand" routerLink="/" aria-label="Kyiv LuxeBouquets home">KYIV<br><strong>LUXEBOUQUETS</strong></a>
-    <button class="menu-button" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()">
-      <span></span><span></span>
-      <span class="sr-only">Toggle menu</span>
-    </button>
-    <div class="nav-links" [class.open]="menuOpen()">
-      <a routerLink="/shop/category/all" routerLinkActive="active" (click)="menuOpen.set(false)">Shop</a>
-      <a routerLink="/sign-in" routerLinkActive="active" (click)="menuOpen.set(false)" *ngIf="!auth.isAuthenticated()">Sign in</a>
-      <button class="nav-user" type="button" *ngIf="auth.isAuthenticated()" (click)="logout()">Log out</button>
-      <a class="cart-link" routerLink="/checkout" (click)="menuOpen.set(false)">
-        Cart <span>{{ cart.itemCount() }}</span>
-      </a>
+    <div class="nav-left">
+      <a routerLink="/shop/category/all">Shop</a>
+      <a routerLink="/" fragment="contact">Contact</a>
     </div>
+    <span class="nav-spacer"></span>
+    <div class="nav-right">
+      @if (auth.isAuthenticated()) {
+        <button type="button" class="logout-link" (click)="logout()">Log out</button>
+      } @else {
+        <a routerLink="/sign-in">Sign in</a>
+      }
+      <a routerLink="/checkout" class="cart-link">Cart @if (cart.itemCount() > 0) { <span>{{ cart.itemCount() }}</span> }</a>
+    </div>
+    <button class="mobile-menu" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-label="Toggle navigation">
+      <span></span><span></span>
+    </button>
+    <a class="mobile-brand" routerLink="/">KYIV LUXEBOUQUETS</a>
+    <a class="mobile-cart" routerLink="/checkout">Cart @if (cart.itemCount() > 0) { <span>{{ cart.itemCount() }}</span> }</a>
   </nav>
+  @if (menuOpen()) {
+    <div class="mobile-nav">
+      <a routerLink="/shop/category/all" (click)="menuOpen.set(false)">Shop</a>
+      <a routerLink="/" fragment="contact" (click)="menuOpen.set(false)">Contact</a>
+      @if (auth.isAuthenticated()) {
+        <button type="button" (click)="logout()">Log out</button>
+      } @else {
+        <a routerLink="/sign-in" (click)="menuOpen.set(false)">Sign in</a>
+      }
+      <a routerLink="/checkout" (click)="menuOpen.set(false)">Cart</a>
+    </div>
+  }
 </header>
