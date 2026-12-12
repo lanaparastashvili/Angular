@@ -1,0 +1,39 @@
+<section class="hero-grid">
+  <div class="hero-copy">
+    <p class="eyebrow">Kyiv LuxeBouquets</p>
+    <h1>Fresh Flowers</h1>
+    <p>Thoughtful bouquets, carefully composed and delivered to make every moment memorable.</p>
+  </div>
+  <img class="hero-image" src="/images/hero.png" alt="Fresh flowers arranged on a table">
+</section>
+
+<section class="category-layout">
+  @for (item of categories; track item.category) {
+    <a class="category-card" [routerLink]="['/shop/category', item.category]">
+      <div class="category-name">{{ item.name }}</div>
+      <img [src]="item.image" [alt]="item.name">
+    </a>
+  }
+</section>
+
+<section class="about-grid">
+  <div class="about-copy">
+    <p class="eyebrow">Our service</p>
+    <h2>Beautiful flowers for every occasion</h2>
+  </div>
+  <img src="/images/image.png" alt="Flower arrangement service">
+</section>
+
+<section class="featured">
+  <h2>Fresh Flowers</h2>
+  <div class="product-grid">
+    @for (product of featured; track product.id) {
+      <article class="product-card">
+        <img [src]="product.image" [alt]="product.name">
+        <h3>{{ product.name }}</h3>
+        <p>price {{ product.price }}</p>
+        <button type="button" (click)="addToCart(product)">Add to Cart</button>
+      </article>
+    }
+  </div>
+</section>

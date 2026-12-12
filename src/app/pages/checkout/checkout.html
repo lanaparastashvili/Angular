@@ -1,0 +1,60 @@
+<section class="checkout">
+  @if (submitted) {
+    <div class="order-success">
+      <p class="eyebrow">Order confirmed</p>
+      <h1>Thank you!</h1>
+      <p>Your order <strong>{{ orderNumber }}</strong> has been placed.</p>
+      <a routerLink="/">Return to Home</a>
+    </div>
+  } @else {
+    <div class="checkout-form">
+      <p class="eyebrow">Secure Checkout</p>
+      <h1>Contact & shipping</h1>
+      <form [formGroup]="form" (ngSubmit)="placeOrder()" novalidate>
+        <h2>Contact information</h2>
+        <label>Email<input type="email" formControlName="email" autocomplete="email"></label>
+        @if (form.controls.email.touched && form.controls.email.invalid) { <p class="field-error">Enter a valid email address.</p> }
+        <label>Phone number<input type="tel" formControlName="phone" placeholder="+380..." autocomplete="tel"></label>
+        @if (form.controls.phone.touched && form.controls.phone.invalid) { <p class="field-error">Enter a valid phone number.</p> }
+
+        <h2>Shipping details</h2>
+        <label>Recipient name<input type="text" formControlName="recipientName" autocomplete="name"></label>
+        @if (form.controls.recipientName.touched && form.controls.recipientName.invalid) { <p class="field-error">Enter the recipient name.</p> }
+        <label>Address<input type="text" formControlName="address" autocomplete="street-address"></label>
+        @if (form.controls.address.touched && form.controls.address.invalid) { <p class="field-error">Enter a complete address.</p> }
+        <div class="field-row">
+          <label>City<input type="text" formControlName="city" autocomplete="address-level2"></label>
+          <label>Postal code<input type="text" formControlName="postalCode" autocomplete="postal-code"></label>
+        </div>
+
+        <h2>Payment</h2>
+        <label>Name on card<input type="text" formControlName="cardName" autocomplete="cc-name"></label>
+        <label>Card number<input type="text" formControlName="cardNumber" placeholder="4242 4242 4242 4242" autocomplete="cc-number"></label>
+        @if (form.controls.cardNumber.touched && form.controls.cardNumber.invalid) { <p class="field-error">Enter a valid card number.</p> }
+        @if (form.invalid && form.touched) { <p class="form-error">Please complete all required fields.</p> }
+        <button class="place-order" type="submit">Place order</button>
+      </form>
+    </div>
+
+    <aside class="order-summary">
+      <h2>Order summary</h2>
+      @if (cart.items().length === 0) {
+        <p>Your cart is empty.</p>
+        <a class="continue-link" routerLink="/shop/category/all">Continue shopping</a>
+      } @else {
+        @for (item of cart.items(); track item.product.id) {
+          <div class="summary-item">
+            <img [src]="item.product.image" [alt]="item.product.name">
+            <div>
+              <strong>{{ item.product.name }}</strong>
+              <p>{{ item.quantity }} × ${{ item.product.price }}</p>
+            </div>
+            <strong>${{ item.quantity * item.product.price }}</strong>
+          </div>
+        }
+        <div class="total"><span>Subtotal</span><strong>${{ cart.subtotal() }}</strong></div>
+        <div class="total"><span>Shipping</span><strong>Free</strong></div>
+      }
+    </aside>
+  }
+</section>

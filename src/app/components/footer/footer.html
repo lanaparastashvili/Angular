@@ -1,0 +1,13 @@
+<footer class="footer">
+  <section class="newsletter">
+    <h3>Remember to offer beautiful flowers from Kyiv LuxeBouquets Valentines Day, Mother's Day, Christmas...</h3>
+    <form [formGroup]="newsletter" (ngSubmit)="subscribe()">
+      <input formControlName="email" type="email" placeholder="Your Email" aria-label="Email address">
+      <button type="submit">Remind</button>
+      @if (subscribed) { <p class="success">Thank you for subscribing.</p> }
+    </form>
+  </section>
+  <section class="footer-links"><h3>Contact Us</h3><p>Address<br>15/4 Khreshchatyk Street, Kyiv</p><p>Phone<br><a href="tel:+380800000000">+380 800 000 000</a></p></section>
+  <section class="footer-links"><h3>Shop</h3><a routerLink="/shop/category/all">All Products</a><a routerLink="/shop/category/fresh">Fresh Flowers</a><a routerLink="/shop/category/dried">Dried Flowers</a></section>
+  <section class="footer-links"><h3>Account</h3><a routerLink="/sign-in">Sign In</a><a routerLink="/sign-up">Sign Up</a><a routerLink="/checkout">Checkout</a></section>
+</footer>

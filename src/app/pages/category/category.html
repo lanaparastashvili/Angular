@@ -1,0 +1,17 @@
+<section class="category-hero">
+  <div class="hero-image">
+    <img src="/images/category-1.png" alt="Fresh Flowers">
+  </div>
+  <h1>{{ category() === 'all' ? 'Fresh Flowers' : (category() | titlecase) }}</h1>
+</section>
+
+<section class="category-products">
+  @for (product of filteredProducts(); track product.id) {
+    <article class="product-card">
+      <img [src]="product.image" [alt]="product.name">
+      <h2>{{ product.name }}</h2>
+      <p>price {{ product.price }}</p>
+      <button type="button" (click)="add(product)">Add to Cart</button>
+    </article>
+  }
+</section>
