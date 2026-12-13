@@ -1,0 +1,49 @@
+<footer class="footer">
+  <section class="newsletter">
+    <p>Remember to offer beautiful flowers from Kyiv LuxeBouquets Valentines Day, Mothers Day, Christmas... Reminds you 7 days before. No spam or sharing your address</p>
+    <form [formGroup]="newsletter" (ngSubmit)="subscribe()">
+      <input formControlName="email" type="email" placeholder="Your Email" aria-label="Your Email">
+      @if (newsletter.controls.email.touched && newsletter.controls.email.invalid) {
+        <span class="field-error">Enter a valid email.</span>
+      }
+      <button type="submit">Remind</button>
+      @if (subscribed) { <p class="success" role="status">Thank you. We’ll remind you.</p> }
+    </form>
+  </section>
+  <section class="contact">
+    <h3>Contact Us</h3>
+    <p><span>Address</span><br>15/4 Khreshchatyk Street, Kyiv</p>
+    <p><span>Phone</span><br><a href="tel:+380980099777">+380980099777</a></p>
+    <p><span>General Enquiry:</span><br><a href="mailto:Kiev.Florist.Studio@gmail.com">Kiev.Florist.Studio&#64;gmail.com</a></p>
+    <h4>Follow Us</h4>
+    <div class="socials">
+      <a href="https://instagram.com" aria-label="Instagram"><img src="/images/instagram.svg" alt=""></a>
+      <a href="https://pinterest.com" aria-label="Pinterest"><img src="/images/pinterest.svg" alt=""></a>
+      <a href="https://facebook.com" aria-label="Facebook"><img src="/images/facebook.svg" alt=""></a>
+      <a href="https://twitter.com" aria-label="Twitter"><img src="/images/twitter.svg" alt=""></a>
+      <a href="https://t.me" aria-label="Telegram"><img src="/images/telegram.svg" alt=""></a>
+    </div>
+  </section>
+  <section class="shop">
+    <h3>Shop</h3>
+    <a routerLink="/shop/category/all">All Products</a>
+    <a routerLink="/shop/category/fresh">Fresh Flowers</a>
+    <a routerLink="/shop/category/dried">Dried Flowers</a>
+    <a routerLink="/shop/category/live">Live Plants</a>
+    <a routerLink="/shop/category/vases">Designer Vases</a>
+    <a routerLink="/shop/category/candles">Aroma Candles</a>
+    <a routerLink="/shop/category/fresheners">Freshener Diffuser</a>
+    <h4>Service</h4>
+    <a routerLink="/shop/category/fresh">Flower Subscription</a>
+    <a routerLink="/" fragment="contact">Wedding &amp; Event Decor</a>
+  </section>
+  <section class="about-links">
+    <h3>About Us</h3>
+    <a routerLink="/" fragment="about">Our story</a>
+    <a routerLink="/" fragment="benefits">Blog</a>
+    <h4>Information</h4>
+    <a routerLink="/" fragment="contact">Shipping &amp; returns</a>
+    <a routerLink="/" fragment="contact">Terms &amp; conditions</a>
+    <a routerLink="/" fragment="contact">Privacy policy</a>
+  </section>
+</footer>
