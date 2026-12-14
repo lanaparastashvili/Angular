@@ -4,9 +4,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { CartService } from '../../services/cart';
 import { Product } from '../../models/product';
+import { ProductCardComponent } from '../../components/product-card/product-card';
 
 @Component({
   selector: 'app-category',
+  imports: [ProductCardComponent],
   templateUrl: './category.html',
   styleUrl: './category.css',
 })

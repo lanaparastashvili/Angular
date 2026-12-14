@@ -7,16 +7,11 @@
     @for (column of productColumns; track $index) {
       <div class="product-column">
         @for (product of column; track product.id) {
-          <article class="product-card">
-            <img class="product-image" [src]="product.image" [alt]="product.name">
-            <div class="product-description">
-              <h2>{{ product.name }}</h2>
-              <p>price {{ product.price }}$</p>
-            </div>
-            <button type="button" class="product-add" (click)="add(product)">
-              {{ addedProduct.startsWith(product.name) ? 'Added' : 'Add to cart' }}
-            </button>
-          </article>
+          <app-product-card
+            [product]="product"
+            [added]="addedProduct.startsWith(product.name)"
+            (addToCart)="add($event)"
+          />
         }
       </div>
     }

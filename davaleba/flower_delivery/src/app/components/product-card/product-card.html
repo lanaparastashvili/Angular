@@ -1,0 +1,15 @@
+<article class="product-card">
+  <img class="product-image" [src]="product().image" [alt]="product().name">
+  <div class="product-description">
+    <h2>{{ product().name }}</h2>
+    <p>${{ product().price }}</p>
+  </div>
+  <button
+    type="button"
+    class="product-add"
+    [attr.aria-label]="(added() ? 'Added ' : 'Add ') + product().name + ' to cart'"
+    (click)="addToCart.emit(product())"
+  >
+    {{ added() ? 'Added' : 'Add to cart' }}
+  </button>
+</article>
