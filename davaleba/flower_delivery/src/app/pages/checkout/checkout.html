@@ -1,60 +1,153 @@
 <section class="checkout">
-  @if (submitted) {
+  @if (submitted()) {
     <div class="order-success">
       <p class="eyebrow">Order confirmed</p>
       <h1>Thank you!</h1>
-      <p>Your order <strong>{{ orderNumber }}</strong> has been placed.</p>
+      <p>Your order <strong>{{ orderNumber() }}</strong> has been placed.</p>
       <a routerLink="/">Return to Home</a>
     </div>
   } @else {
     <div class="checkout-form">
-      <p class="eyebrow">Secure Checkout</p>
-      <h1>Contact & shipping</h1>
-      <form [formGroup]="form" (ngSubmit)="placeOrder()" novalidate>
-        <h2>Contact information</h2>
-        <label>Email<input type="email" formControlName="email" autocomplete="email"></label>
-        @if (form.controls.email.touched && form.controls.email.invalid) { <p class="field-error">Enter a valid email address.</p> }
-        <label>Phone number<input type="tel" formControlName="phone" placeholder="+380..." autocomplete="tel"></label>
-        @if (form.controls.phone.touched && form.controls.phone.invalid) { <p class="field-error">Enter a valid phone number.</p> }
+      <nav class="breadcrumbs" aria-label="Checkout progress">
+        <button type="button" [class.active]="currentStep() === 1" [class.complete]="currentStep() > 1" [attr.aria-current]="currentStep() === 1 ? 'step' : null" (click)="currentStep.set(1)">Step 1 <span>Contact</span></button>
+        <button type="button" [class.active]="currentStep() === 2" [class.complete]="currentStep() > 2" [attr.aria-current]="currentStep() === 2 ? 'step' : null" [disabled]="currentStep() < 2" (click)="currentStep.set(2)">Step 2 <span>Shipping</span></button>
+        <button type="button" [class.active]="currentStep() === 3" [attr.aria-current]="currentStep() === 3 ? 'step' : null" [disabled]="currentStep() < 3" (click)="currentStep.set(3)">Step 3 <span>Payment</span></button>
+      </nav>
 
-        <h2>Shipping details</h2>
-        <label>Recipient name<input type="text" formControlName="recipientName" autocomplete="name"></label>
-        @if (form.controls.recipientName.touched && form.controls.recipientName.invalid) { <p class="field-error">Enter the recipient name.</p> }
-        <label>Address<input type="text" formControlName="address" autocomplete="street-address"></label>
-        @if (form.controls.address.touched && form.controls.address.invalid) { <p class="field-error">Enter a complete address.</p> }
-        <div class="field-row">
-          <label>City<input type="text" formControlName="city" autocomplete="address-level2"></label>
-          <label>Postal code<input type="text" formControlName="postalCode" autocomplete="postal-code"></label>
+      @if (currentStep() === 1) {
+        <div class="login-notice">Already have an account? <a routerLink="/sign-in" [queryParams]="{ returnUrl: '/checkout' }">Log in</a> for faster checkout</div>
+        <form [formGroup]="contactForm" (ngSubmit)="continueFromContact()" novalidate>
+          <h1>1 Contact information</h1>
+          <label>Email address
+            <input type="email" formControlName="email" autocomplete="email">
+          </label>
+          @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) { <p class="field-error">Enter a valid email address.</p> }
+          <label>Recipient name
+            <input type="text" formControlName="recipientName" autocomplete="name">
+          </label>
+          @if (contactForm.controls.recipientName.touched && contactForm.controls.recipientName.invalid) { <p class="field-error">Enter the recipient's name.</p> }
+          <label>Phone number
+            <input type="tel" formControlName="phone" placeholder="+380 XX XXX XX XX" autocomplete="tel">
+          </label>
+          @if (contactForm.controls.phone.touched && contactForm.controls.phone.invalid) { <p class="field-error">Enter a valid phone number.</p> }
+          @if (cart.items().length === 0) {
+            <div class="empty-cart">Your cart is empty. <a routerLink="/shop/category/fresh">Continue shopping</a> to add a bouquet.</div>
+          }
+          <button class="checkout-primary" type="submit" [disabled]="cart.items().length === 0">Continue to shipping</button>
+        </form>
+      }
+
+      @if (currentStep() === 2) {
+        <div class="step-section">
+          <div class="previous-step">
+            <span>Contact</span>
+            <strong>{{ contactForm.controls.email.value }}</strong>
+            <button type="button" (click)="back()">Change</button>
+          </div>
+          <form [formGroup]="shippingForm" (ngSubmit)="continueFromShipping()" novalidate>
+            <h1>2 Shipping details</h1>
+            <div class="shipping-fields">
+              <label>Country
+                <input type="text" formControlName="country" autocomplete="country-name">
+              </label>
+              <label>City
+                <input type="text" formControlName="city" autocomplete="address-level2">
+              </label>
+              <label>Delivery date
+                <input type="date" formControlName="deliveryDate" [min]="minDeliveryDate">
+              </label>
+              <label>Delivery time
+                <select formControlName="deliveryTime">
+                  <option value="">Select a time</option>
+                  <option value="morning">9:00 AM – 12:00 PM</option>
+                  <option value="afternoon">12:00 PM – 4:00 PM</option>
+                  <option value="evening">4:00 PM – 8:00 PM</option>
+                </select>
+              </label>
+              <div class="address-fields">
+                <label>Street address
+                  <input type="text" formControlName="address" autocomplete="street-address">
+                </label>
+                <label>Apartment
+                  <input type="text" formControlName="apartment" autocomplete="address-line2">
+                </label>
+              </div>
+            </div>
+            @if (shippingForm.controls.deliveryDate.touched && shippingForm.controls.deliveryDate.hasError('pastDate')) { <p class="field-error">Choose today or a future delivery date.</p> }
+            @if (shippingForm.invalid && shippingForm.touched) { <p class="field-error">Complete the required delivery information.</p> }
+            <label class="save-address"><input type="checkbox" formControlName="saveAddress"> Save this information for next time</label>
+            <button class="checkout-primary" type="submit">Continue to payment</button>
+          </form>
         </div>
+      }
 
-        <h2>Payment</h2>
-        <label>Name on card<input type="text" formControlName="cardName" autocomplete="cc-name"></label>
-        <label>Card number<input type="text" formControlName="cardNumber" placeholder="4242 4242 4242 4242" autocomplete="cc-number"></label>
-        @if (form.controls.cardNumber.touched && form.controls.cardNumber.invalid) { <p class="field-error">Enter a valid card number.</p> }
-        @if (form.invalid && form.touched) { <p class="form-error">Please complete all required fields.</p> }
-        <button class="place-order" type="submit">Place order</button>
-      </form>
+      @if (currentStep() === 3) {
+        <div class="previous-step">
+          <span>Contact</span>
+          <strong>{{ contactForm.controls.email.value }}</strong>
+          <button type="button" (click)="currentStep.set(1)">Change</button>
+        </div>
+        <div class="previous-step">
+          <span>Ship to</span>
+          <strong>{{ shippingForm.controls.address.value }}, {{ shippingForm.controls.city.value }}</strong>
+          <button type="button" (click)="currentStep.set(2)">Change</button>
+        </div>
+        <form [formGroup]="paymentForm" (ngSubmit)="placeOrder()" novalidate>
+          <h1>3 Payment</h1>
+          <div class="payment-card">
+            <p>Credit or debit card</p>
+            <label>Card number
+              <input type="text" formControlName="cardNumber" placeholder="0000 0000 0000 0000" autocomplete="cc-number" inputmode="numeric">
+            </label>
+            @if (paymentForm.controls.cardNumber.touched && paymentForm.controls.cardNumber.invalid) { <p class="field-error">Enter a valid card number.</p> }
+            <div class="payment-details">
+              <label>Expiration date
+                <input type="text" formControlName="expiry" placeholder="MM/YY" autocomplete="cc-exp">
+              </label>
+              <label>Security code
+                <input type="password" formControlName="cvc" placeholder="CVC" autocomplete="cc-csc" inputmode="numeric">
+              </label>
+            </div>
+            @if (paymentForm.controls.expiry.touched && paymentForm.controls.expiry.hasError('expired')) { <p class="field-error">This card has expired.</p> }
+            @if (paymentForm.controls.expiry.touched && paymentForm.controls.expiry.invalid && !paymentForm.controls.expiry.hasError('expired')) { <p class="field-error">Enter a valid future expiry date in MM/YY format.</p> }
+            @if (paymentForm.controls.cvc.touched && paymentForm.controls.cvc.invalid) { <p class="field-error">Enter a valid security code.</p> }
+          </div>
+          <button class="checkout-primary" type="submit">Pay ${{ total() }}</button>
+          <button class="back-button" type="button" (click)="back()">Return to shipping</button>
+          <p class="secure-note">Secure Checkout <span aria-hidden="true">♢</span></p>
+        </form>
+      }
     </div>
 
-    <aside class="order-summary">
-      <h2>Order summary</h2>
+    <details class="order-summary" open>
+      <summary>Order summary <span>${{ total() }}</span></summary>
       @if (cart.items().length === 0) {
         <p>Your cart is empty.</p>
-        <a class="continue-link" routerLink="/shop/category/all">Continue shopping</a>
       } @else {
         @for (item of cart.items(); track item.product.id) {
           <div class="summary-item">
             <img [src]="item.product.image" [alt]="item.product.name">
-            <div>
+            <div class="summary-product">
               <strong>{{ item.product.name }}</strong>
-              <p>{{ item.quantity }} × ${{ item.product.price }}</p>
+              <p>Quantity ({{ item.quantity }})</p>
             </div>
             <strong>${{ item.quantity * item.product.price }}</strong>
           </div>
         }
-        <div class="total"><span>Subtotal</span><strong>${{ cart.subtotal() }}</strong></div>
-        <div class="total"><span>Shipping</span><strong>Free</strong></div>
+        <p class="gift-hint">If you have our gift card, enter the code to get discounts</p>
+        <form class="gift-card" [formGroup]="promoForm" (ngSubmit)="applyPromo()">
+          <input type="text" formControlName="code" placeholder="Gift card code" aria-label="Gift card code">
+          <button type="submit">Apply</button>
+        </form>
+        @if (promoMessage()) { <p class="promo-message" [class.success]="discount() > 0" role="status">{{ promoMessage() }}</p> }
+        <dl class="summary-totals">
+          <div><dt>Subtotal</dt><dd>${{ subtotal.toFixed(2) }}</dd></div>
+          @if (discount() > 0) { <div><dt>Gift card</dt><dd>−${{ discount().toFixed(2) }}</dd></div> }
+          <div><dt>Shipping</dt><dd>Calculated at next step</dd></div>
+          <div class="summary-total"><dt>Total</dt><dd>${{ total().toFixed(2) }}</dd></div>
+        </dl>
+        <p class="shipping-note">Shipping &amp; taxes calculated at checkout<br>Free standard shipping within Kyiv</p>
       }
-    </aside>
+    </details>
   }
 </section>
