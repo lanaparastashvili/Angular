@@ -20,6 +20,7 @@ export class NavbarComponent {
   }
 
   logout(): void {
+    this.cart.clear();
     this.auth.logout();
     this.menuOpen.set(false);
     this.router.navigate(['/']);

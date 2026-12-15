@@ -11,13 +11,13 @@
       } @else {
         <a routerLink="/sign-in">Sign in</a>
       }
-      <a routerLink="/checkout" class="cart-link">Cart @if (cart.itemCount() > 0) { <span>{{ cart.itemCount() }}</span> }</a>
+      <button type="button" class="cart-link" (click)="cart.openDrawer()">Cart @if (cart.itemCount() > 0) { <span>{{ cart.itemCount() }}</span> }</button>
     </div>
     <button class="mobile-menu" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-label="Toggle navigation">
       <span></span><span></span>
     </button>
     <a class="mobile-brand" routerLink="/">KYIV LUXEBOUQUETS</a>
-    <a class="mobile-cart" routerLink="/checkout">Cart @if (cart.itemCount() > 0) { <span>{{ cart.itemCount() }}</span> }</a>
+    <button class="mobile-cart" type="button" (click)="cart.openDrawer()">Cart @if (cart.itemCount() > 0) { <span>{{ cart.itemCount() }}</span> }</button>
   </nav>
   @if (menuOpen()) {
     <div class="mobile-nav">
