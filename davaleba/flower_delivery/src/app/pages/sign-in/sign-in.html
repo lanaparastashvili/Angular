@@ -1,5 +1,6 @@
-<app-auth-shell>
-  <div class="auth-dialog-content">
+<app-auth-shell class="sign-in-scene">
+  <div class="auth-dialog-content sign-in-mode">
+    <button class="auth-close" type="button" aria-label="Close sign-in" (click)="close()">×</button>
     <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <h1>Greetings! Welcome to luxury gift shop.</h1>
       <p class="auth-intro">Use your email and password to sign up or log in</p>

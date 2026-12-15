@@ -14,7 +14,9 @@
 .preview-right img { width:100%; height:calc((100vh - 83px) / 2); min-height:220px; object-fit:cover; }
 .preview-right span { padding:24px; font-size:20px; }
 .auth-scrim { position:absolute; inset:0; background:#d2d2d759; backdrop-filter:blur(3px); }
-.auth-dialog { position:absolute; top:83px; left:50%; transform:translateX(-50%); width:min(722px,100%); height:min(720px,calc(100dvh - 83px)); overflow:auto; display:flex; flex-direction:column; background:#fff; border:1px solid #121212; padding:80px; }
+.auth-dialog { position:absolute; top:var(--auth-dialog-top,83px); left:50%; transform:translateX(-50%); width:min(722px,100%); height:var(--auth-dialog-height,min(720px,calc(100dvh - 83px))); overflow:auto; display:flex; flex-direction:column; background:#fff; border:1px solid #121212; padding:var(--auth-dialog-padding,80px); }
+:host(.sign-in-scene) .auth-scene { overflow:hidden; }
+:host(.sign-in-scene) .auth-dialog { overflow:hidden; }
 @media(max-width:900px) {
   .preview-navbar { grid-template-columns:1fr 1fr 1fr 1fr 1fr; height:56px; }
   .preview-navbar span { font-size:13px; }
@@ -22,7 +24,7 @@
   .preview-left { padding:24px; }
   .preview-copy strong { font-size:32px; }
   .preview-right img { height:calc((100vh - 56px) / 2); }
-  .auth-dialog { top:56px; width:min(608px,100%); height:calc(100dvh - 56px); padding:56px 40px 32px; }
+  .auth-dialog { top:var(--auth-dialog-top,56px); width:min(608px,100%); height:var(--auth-dialog-height,calc(100dvh - 56px)); padding:var(--auth-dialog-padding,56px 40px 32px); }
 }
 @media(max-width:600px) {
   .preview-navbar { height:48px; grid-template-columns:repeat(5,minmax(0,1fr)); }
@@ -33,5 +35,5 @@
   .preview-left > img { width:100%; height:120px; }
   .preview-right span { padding:8px; font-size:12px; }
   .preview-right img { min-height:150px; height:calc((100vh - 48px) / 2); }
-  .auth-dialog { top:48px; width:100%; height:calc(100dvh - 48px); padding:32px 16px 24px; }
+  .auth-dialog { top:var(--auth-dialog-top,48px); width:100%; height:var(--auth-dialog-height,calc(100dvh - 48px)); padding:var(--auth-dialog-padding,32px 16px 24px); }
 }

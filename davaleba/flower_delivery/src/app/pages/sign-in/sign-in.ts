@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth';
@@ -10,7 +11,9 @@ import { AuthShellComponent } from '../../components/auth-shell/auth-shell';
   templateUrl: './sign-in.html',
   styleUrl: './sign-in.css',
 })
-export class SignInComponent {
+export class SignInComponent implements OnInit, OnDestroy {
+  private readonly document = inject(DOCUMENT);
+  private originalBodyOverflow = '';
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -19,6 +22,19 @@ export class SignInComponent {
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
   error = '';
+
+  ngOnInit(): void {
+    this.originalBodyOverflow = this.document.body.style.overflow;
+    this.document.body.style.overflow = 'hidden';
+  }
+
+  ngOnDestroy(): void {
+    this.document.body.style.overflow = this.originalBodyOverflow;
+  }
+
+  close(): void {
+    this.router.navigateByUrl('/');
+  }
 
   notifySocialProvider(provider: string): void {
     this.error = `${provider} sign-in is unavailable in this demo. Please use your email and password.`;
@@ -36,7 +52,12 @@ export class SignInComponent {
       this.error = result.message;
       return;
     }
-    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/';
+    const requestedUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+    const returnUrl = requestedUrl?.startsWith('/') &&
+      !requestedUrl.startsWith('//') &&
+      !requestedUrl.includes('\\')
+      ? requestedUrl
+      : '/';
     this.router.navigateByUrl(returnUrl);
   }
 }
