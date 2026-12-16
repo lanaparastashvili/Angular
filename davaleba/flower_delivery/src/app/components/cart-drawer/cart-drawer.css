@@ -13,6 +13,7 @@
 .cart-item-details p { margin:0 0 14px; color:#808080; font-size:14px; }
 .cart-quantity { width:max-content; height:36px; display:flex; align-items:center; border:1px solid #d2d2d7; }
 .cart-quantity button { width:36px; height:34px; border:0; background:#fff; cursor:pointer; }
+.cart-quantity button:disabled { color:#b0b0b0; cursor:not-allowed; }
 .cart-quantity span { min-width:28px; text-align:center; font-size:14px; }
 .cart-item-price { display:flex; flex-direction:column; align-items:flex-end; justify-content:space-between; font-size:14px; }
 .cart-item-price strong { font-weight:500; }

@@ -50,13 +50,12 @@ export class CartService {
     if (!Number.isInteger(quantity)) {
       throw new RangeError('Cart quantity must be a whole number.');
     }
-    if (quantity < 1) {
-      this.items.update((items) => items.filter((item) => item.product.id !== productId));
-    } else {
-      this.items.update((items) =>
-        items.map((item) => item.product.id === productId ? { ...item, quantity } : item),
-      );
-    }
+    const minimumQuantity = Math.max(1, quantity);
+    this.items.update((items) =>
+      items.map((item) => item.product.id === productId
+        ? { ...item, quantity: minimumQuantity }
+        : item),
+    );
     this.persist();
   }
 

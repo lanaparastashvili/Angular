@@ -43,4 +43,53 @@ describe('CartDrawerComponent', () => {
     fixture.destroy();
     document.body.style.overflow = '';
   });
+
+  it('updates line totals and removes items explicitly from the drawer', () => {
+    const cart = TestBed.inject(CartService);
+    cart.add({
+      id: 1,
+      name: 'Snowfall',
+      price: 70,
+      image: '/images/category-2.png',
+      category: 'fresh',
+    });
+
+    const fixture = TestBed.createComponent(CartDrawerComponent);
+    fixture.componentRef.setInput('open', true);
+    fixture.detectChanges();
+
+    const increment = fixture.nativeElement.querySelector(
+      '[aria-label="Increase Snowfall quantity"]',
+    ) as HTMLButtonElement;
+    increment.click();
+    fixture.detectChanges();
+
+    expect(cart.itemCount()).toBe(2);
+    expect(cart.subtotal()).toBe(140);
+    expect(fixture.nativeElement.querySelector('.cart-item-price strong').textContent.trim()).toBe('$140.00');
+    expect(JSON.parse(localStorage.getItem('flower_shop_cart')!)[0].quantity).toBe(2);
+
+    const decrement = fixture.nativeElement.querySelector(
+      '[aria-label="Decrease Snowfall quantity"]',
+    ) as HTMLButtonElement;
+    decrement.click();
+    fixture.detectChanges();
+    expect(cart.items()[0].quantity).toBe(1);
+    expect(decrement.disabled).toBe(true);
+
+    const remove = fixture.nativeElement.querySelector(
+      '[aria-label="Remove Snowfall from cart"]',
+    ) as HTMLButtonElement;
+    remove.click();
+    fixture.detectChanges();
+
+    expect(cart.items()).toEqual([]);
+    expect(cart.itemCount()).toBe(0);
+    expect(cart.subtotal()).toBe(0);
+    expect(fixture.nativeElement.querySelector('.cart-empty p').textContent.trim()).toBe('Your cart is empty.');
+    expect(fixture.nativeElement.querySelector('.cart-empty a').getAttribute('href')).toBe('/shop/category/all');
+    expect(JSON.parse(localStorage.getItem('flower_shop_cart')!)).toEqual([]);
+    fixture.destroy();
+    document.body.style.overflow = '';
+  });
 });

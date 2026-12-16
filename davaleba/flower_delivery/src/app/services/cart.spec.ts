@@ -30,7 +30,7 @@ describe('CartService', () => {
     expect(localStorage.getItem('flower_shop_cart')).toBeNull();
   });
 
-  it('persists quantity changes and removes an item when its quantity reaches zero', () => {
+  it('persists quantity changes and keeps the quantity at a minimum of one', () => {
     const cart = TestBed.inject(CartService);
     const product = {
       id: 1,
@@ -48,8 +48,19 @@ describe('CartService', () => {
 
     cart.changeQuantity(product.id, 0);
 
-    expect(cart.items()).toEqual([]);
-    expect(cart.subtotal()).toBe(0);
+    expect(cart.items()[0].quantity).toBe(1);
+    expect(cart.itemCount()).toBe(1);
+    expect(cart.subtotal()).toBe(70);
+    expect(JSON.parse(localStorage.getItem('flower_shop_cart')!)[0].quantity).toBe(1);
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [CartService] });
+    const reloadedCart = TestBed.inject(CartService);
+    expect(reloadedCart.items()[0].quantity).toBe(1);
+
+    reloadedCart.remove(product.id);
+    expect(reloadedCart.items()).toEqual([]);
+    expect(reloadedCart.subtotal()).toBe(0);
   });
 
   it('rejects non-integer quantities and malformed persisted data', () => {
