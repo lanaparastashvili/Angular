@@ -50,9 +50,10 @@ To deploy through GitHub:
 If configuring a Static Site manually instead of using the Blueprint, use:
 
 - **Root Directory:** `davaleba/flower_delivery`
-- **Build Command:** `npm ci && npm run build -- --configuration production`
+- **Build Command:** `npm ci --include=dev && npx ng build flower-shop --configuration production`
 - **Publish Directory:** `dist/flower-shop/browser`
 - **Rewrite Rule:** `/*` → `/index.html`
+- **Environment Variable:** `SKIP_INSTALL_DEPS=true` (prevents a second automatic dependency install)
 
 Authentication and cart data are stored in the user's browser LocalStorage; they do not require deployment secrets or a backend. This is demo authentication, not production-grade account security: credentials are browser-local, so do not use real or reused passwords.
 

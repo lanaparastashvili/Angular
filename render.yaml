@@ -3,8 +3,11 @@ services:
     name: flower-delivery
     runtime: static
     rootDir: davaleba/flower_delivery
-    buildCommand: npm ci && npm run build -- --configuration production
+    buildCommand: npm ci --include=dev && npx ng build flower-shop --configuration production
     staticPublishPath: dist/flower-shop/browser
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
     routes:
       - type: rewrite
         source: /*
