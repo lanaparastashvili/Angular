@@ -31,10 +31,30 @@ ng generate --help
 To build the project run:
 
 ```bash
-ng build
+npm run build -- --configuration production
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+This writes the production site to `dist/flower-shop/browser/`.
+
+## Deploying on Render
+
+The repository-root `render.yaml` configures this project as a Render Static Site. It builds from `davaleba/flower_delivery`, publishes `dist/flower-shop/browser/`, and rewrites client-side routes to `index.html` so direct navigation and refreshes work.
+
+To deploy through GitHub:
+
+1. Push the project to the `main` branch of the connected GitHub repository.
+2. In Render, choose **New → Blueprint** and connect the repository.
+3. Select `main`, then apply the Blueprint. Render reads `render.yaml` from the repository root and creates the `flower-delivery` Static Site.
+4. Wait for the first deploy to finish and open its `onrender.com` URL. Refresh routes such as `/shop/category/fresh`, `/sign-in`, and `/checkout` to confirm SPA routing.
+
+If configuring a Static Site manually instead of using the Blueprint, use:
+
+- **Root Directory:** `davaleba/flower_delivery`
+- **Build Command:** `npm ci && npm run build -- --configuration production`
+- **Publish Directory:** `dist/flower-shop/browser`
+- **Rewrite Rule:** `/*` → `/index.html`
+
+Authentication and cart data are stored in the user's browser LocalStorage; they do not require deployment secrets or a backend. This is demo authentication, not production-grade account security: credentials are browser-local, so do not use real or reused passwords.
 
 ## Running unit tests
 
