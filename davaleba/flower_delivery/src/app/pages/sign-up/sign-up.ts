@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth';
+import { CartService } from '../../services/cart';
 import { AuthShellComponent } from '../../components/auth-shell/auth-shell';
 
 function passwordMatch(control: AbstractControl): ValidationErrors | null {
@@ -18,7 +19,10 @@ function passwordMatch(control: AbstractControl): ValidationErrors | null {
 })
 export class SignUpComponent {
   private readonly auth = inject(AuthService);
+  private readonly cart = inject(CartService);
+  private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  readonly returnUrl = this.safeReturnUrl();
   readonly form = new FormBuilder().nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
@@ -26,6 +30,15 @@ export class SignUpComponent {
     confirmPassword: ['', Validators.required],
   }, { validators: passwordMatch });
   error = '';
+
+  private safeReturnUrl(): string {
+    const requestedUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+    return requestedUrl?.startsWith('/') &&
+      !requestedUrl.startsWith('//') &&
+      !requestedUrl.includes('\\')
+      ? requestedUrl
+      : '/';
+  }
 
   submit(): void {
     this.error = '';
@@ -42,6 +55,7 @@ export class SignUpComponent {
       this.error = result.message;
       return;
     }
-    this.router.navigate(['/']);
+    this.cart.completePendingAdd();
+    this.router.navigateByUrl(this.returnUrl);
   }
 }

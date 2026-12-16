@@ -3,6 +3,7 @@ import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth';
+import { CartService } from '../../services/cart';
 import { AuthShellComponent } from '../../components/auth-shell/auth-shell';
 
 @Component({
@@ -15,8 +16,10 @@ export class SignInComponent implements OnInit, OnDestroy {
   private readonly document = inject(DOCUMENT);
   private originalBodyOverflow = '';
   private readonly auth = inject(AuthService);
+  private readonly cart = inject(CartService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  readonly returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
   readonly form = new FormBuilder().nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]],
@@ -33,6 +36,7 @@ export class SignInComponent implements OnInit, OnDestroy {
   }
 
   close(): void {
+    this.cart.cancelPendingAdd();
     this.router.navigateByUrl('/');
   }
 
@@ -52,6 +56,7 @@ export class SignInComponent implements OnInit, OnDestroy {
       this.error = result.message;
       return;
     }
+    this.cart.completePendingAdd();
     const requestedUrl = this.route.snapshot.queryParamMap.get('returnUrl');
     const returnUrl = requestedUrl?.startsWith('/') &&
       !requestedUrl.startsWith('//') &&

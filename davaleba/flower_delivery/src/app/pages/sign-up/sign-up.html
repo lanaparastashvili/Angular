@@ -23,7 +23,7 @@
         @if (form.hasError('passwordMismatch') && form.controls.confirmPassword.touched) { <p class="field-error">Passwords do not match.</p> }
       </div>
       <button class="auth-primary" type="submit">Join us</button>
-      <p class="switch-auth">Already a member? <a routerLink="/sign-in">Sign in</a></p>
+      <p class="switch-auth">Already a member? <a routerLink="/sign-in" [queryParams]="{ returnUrl: returnUrl }">Sign in</a></p>
     </form>
     <div class="legal-links">
       <a href="#privacy">Privacy Policy</a><span></span><a href="#terms">Terms and Conditions</a>

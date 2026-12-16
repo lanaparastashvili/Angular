@@ -7,6 +7,7 @@ import { AuthService } from '../../services/auth';
 describe('CheckoutComponent', () => {
   beforeEach(() => {
     localStorage.removeItem('flower_shop_cart');
+    localStorage.removeItem('flower_shop_users');
     localStorage.removeItem('flower_shop_session');
     localStorage.removeItem('flower_shop_shipping');
     localStorage.removeItem('flower_shop_last_order');
@@ -14,6 +15,7 @@ describe('CheckoutComponent', () => {
       imports: [CheckoutComponent],
       providers: [provideRouter([]), AuthService, CartService],
     });
+    TestBed.inject(AuthService).register('Flower Lover', 'flower@example.com', 'secret1');
   });
 
   it('keeps entered details across steps and applies the demo promo code', () => {

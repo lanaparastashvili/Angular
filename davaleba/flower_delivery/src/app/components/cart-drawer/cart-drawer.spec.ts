@@ -1,11 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { CartDrawerComponent } from './cart-drawer';
+import { AuthService } from '../../services/auth';
 import { CartService } from '../../services/cart';
 
 describe('CartDrawerComponent', () => {
   beforeEach(() => {
     localStorage.removeItem('flower_shop_cart');
+    localStorage.removeItem('flower_shop_users');
+    localStorage.removeItem('flower_shop_session');
     TestBed.configureTestingModule({
       imports: [CartDrawerComponent],
       providers: [provideRouter([]), CartService],
@@ -45,6 +48,7 @@ describe('CartDrawerComponent', () => {
   });
 
   it('updates line totals and removes items explicitly from the drawer', () => {
+    TestBed.inject(AuthService).register('Flower Lover', 'user@example.com', 'secret1');
     const cart = TestBed.inject(CartService);
     cart.add({
       id: 1,

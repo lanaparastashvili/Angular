@@ -19,6 +19,12 @@ export class NavbarComponent {
     this.menuOpen.update((open) => !open);
   }
 
+  openCart(): void {
+    if (!this.cart.openDrawer()) {
+      void this.router.navigate(['/sign-in'], { queryParams: { returnUrl: this.router.url } });
+    }
+  }
+
   logout(): void {
     this.cart.clear();
     this.auth.logout();

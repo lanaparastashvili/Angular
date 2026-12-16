@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { CartService } from '../../services/cart';
@@ -14,6 +14,7 @@ import { ProductCardComponent } from '../../components/product-card/product-card
 })
 export class CategoryComponent {
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   readonly cart = inject(CartService);
   readonly category = toSignal(
     this.route.paramMap.pipe(map((params) => params.get('category') ?? 'fresh')),
@@ -52,7 +53,10 @@ export class CategoryComponent {
   }
 
   add(product: Product): void {
-    this.cart.add(product);
+    if (!this.cart.add(product)) {
+      void this.router.navigate(['/sign-in'], { queryParams: { returnUrl: this.router.url } });
+      return;
+    }
     this.addedProduct = `${product.name} added to cart`;
   }
 }

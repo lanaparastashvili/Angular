@@ -23,7 +23,7 @@
         <button type="button" (click)="notifySocialProvider('Google')"><img src="/images/google.svg" alt="">Continue with Google</button>
         <button type="button" (click)="notifySocialProvider('Apple')"><span class="apple-mark" aria-hidden="true">●</span>Continue with Apple</button>
       </div>
-      <p class="switch-auth">New here? <a routerLink="/sign-up">Create an account</a></p>
+      <p class="switch-auth">New here? <a routerLink="/sign-up" [queryParams]="{ returnUrl: returnUrl }">Create an account</a></p>
     </form>
     <div class="legal-links">
       <a href="#privacy">Privacy Policy</a><span></span><a href="#terms">Terms and Conditions</a>
